@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa de Satisfação - Coffee Ranch</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #f5f0e6;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            max-width: 750px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #6f4e37;
+        }
+        h1 {
+            color: #6f4e37;
+            text-align: center;
+            margin-top: 0;
+            font-size: 28px;
+        }
+        h2 {
+            color: #8b5a2b;
+            text-align: center;
+            margin-top: 0;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo img {
+            max-width: 150px;
+            height: auto;
+        }
+        .pergunta {
+            margin-bottom: 25px;
+        }
+        .pergunta label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        .notas {
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .notas label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: normal;
+            background: #f9f5f0;
+            padding: 8px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 0;
+            border: 1px solid #e0d6cc;
+        }
+        .notas label:hover {
+            background: #e0d6cc;
+        }
+        .notas input[type="radio"] {
+            accent-color: #6f4e37;
+            transform: scale(1.1);
+            margin: 0;
+        }
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+        }
+        button {
+            background: #6f4e37;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: background 0.2s;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: #8b5a2b;
+        }
+        button.limpar {
+            background: #c0a080;
+            margin-top: 10px;
+        }
+        button.limpar:hover {
+            background: #a0522d;
+        }
+        hr {
+            margin: 30px 0 20px;
+            border: 1px solid #eee;
+        }
+        .resumo {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        #resumoConteudo {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            margin: 15px 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .hidden {
+            display: none;
+        }
+        #agradecimento {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: 500;
+        }
+        .feedback-item {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #999;
+            font-size: 14px;
+        }
+        .obs {
+            font-size: 0.9em;
+            color: #888;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="logo_coffe.jpeg" alt="Logo Coffee Ranch">
+        </div>
+        <h1>Coffee Ranch</h1>
+        <h2>Pesquisa de Satisfação</h2>
+        
+        <form id="feedbackForm">
+            <!-- Pergunta 1: Indicaria? -->
+            <div class="pergunta">
+                <label>1. De 1 a 5, o quanto você indicaria o Coffee Ranch para amigos?</label>
+                <div class="notas">
+                    <label><input type="radio" name="indicaria" value="1" required> 1</label>
+                    <label><input type="radio" name="indicaria" value="2"> 2</label>
+                    <label><input type="radio" name="indicaria" value="3"> 3</label>
+                    <label><input type="radio" name="indicaria" value="4"> 4</label>
+                    <label><input type="radio" name="indicaria" value="5"> 5</label>
+                </div>
+            </div>
+
+            <!-- Pergunta 2: Atendimento -->
+            <div class="pergunta">
+                <label>2. De 1 a 5, como você avalia o atendimento da nossa equipe?</label>
+                <div class="notas">
+                    <label><input type="radio" name="atendimento" value="1" required> 1</label>
+                    <label><input type="radio" name="atendimento" value="2"> 2</label>
+                    <label><input type="radio" name="atendimento" value="3"> 3</label>
+                    <label><input type="radio" name="atendimento" value="4"> 4</label>
+                    <label><input type="radio" name="atendimento" value="5"> 5</label>
+                </div>
+            </div>
+
+            <!-- Pergunta 3: Produtos -->
+            <div class="pergunta">
+                <label>3. De 1 a 5, como você avalia a qualidade dos nossos produtos (café, salgados, doces)?</label>
+                <div class="notas">
+                    <label><input type="radio" name="produto" value="1" required> 1</label>
+                    <label><input type="radio" name="produto" value="2"> 2</label>
+                    <label><input type="radio" name="produto" value="3"> 3</label>
+                    <label><input type="radio" name="produto" value="4"> 4</label>
+                    <label><input type="radio" name="produto" value="5"> 5</label>
+                </div>
+            </div>
+
+            <!-- Pergunta 4: Entrega (nova) -->
+            <div class="pergunta">
+                <label>4. De 1 a 5, como você avalia a entrega do seu pedido (se aplicável)?</label>
+                <div class="notas">
+                    <label><input type="radio" name="entrega" value="1"> 1</label>
+                    <label><input type="radio" name="entrega" value="2"> 2</label>
+                    <label><input type="radio" name="entrega" value="3"> 3</label>
+                    <label><input type="radio" name="entrega" value="4"> 4</label>
+                    <label><input type="radio" name="entrega" value="5"> 5</label>
+                    <label><input type="radio" name="entrega" value="0" checked> Não se aplica</label>
+                </div>
+                <div class="obs">(Se você não utilizou entrega, marque "Não se aplica")</div>
+            </div>
+
+            <!-- Pergunta 5: Ambiente -->
+            <div class="pergunta">
+                <label>5. De 1 a 5, como você avalia o ambiente e conforto do Coffee Ranch?</label>
+                <div class="notas">
+                    <label><input type="radio" name="ambiente" value="1" required> 1</label>
+                    <label><input type="radio" name="ambiente" value="2"> 2</label>
+                    <label><input type="radio" name="ambiente" value="3"> 3</label>
+                    <label><input type="radio" name="ambiente" value="4"> 4</label>
+                    <label><input type="radio" name="ambiente" value="5"> 5</label>
+                </div>
+            </div>
+
+            <!-- Pergunta 6: Localização -->
+            <div class="pergunta">
+                <label>6. De 1 a 5, como você avalia nossa localização?</label>
+                <div class="notas">
+                    <label><input type="radio" name="localizacao" value="1" required> 1</label>
+                    <label><input type="radio" name="localizacao" value="2"> 2</label>
+                    <label><input type="radio" name="localizacao" value="3"> 3</label>
+                    <label><input type="radio" name="localizacao" value="4"> 4</label>
+                    <label><input type="radio" name="localizacao" value="5"> 5</label>
+                </div>
+            </div>
+
+            <!-- Campo de melhorias -->
+            <div class="pergunta">
+                <label for="melhorias">O que poderíamos melhorar? (sugestões são bem-vindas!)</label>
+                <textarea id="melhorias" name="melhorias" rows="4" placeholder="Ex: mais opções de café, música ambiente, estacionamento..."></textarea>
+            </div>
+
+            <!-- Mesa (opcional) -->
+            <div class="pergunta">
+                <label for="mesa">Mesa ou forma de contato (opcional):</label>
+                <input type="text" id="mesa" name="mesa" placeholder="Ex: Mesa 5, Balcão, ou seu telefone/e-mail">
+            </div>
+
+            <button type="submit">Enviar Feedback</button>
+        </form>
+
+        <div id="agradecimento" class="hidden"></div>
+
+        <hr>
+
+        <div class="resumo">
+            <h2>Resumo das Avaliações</h2>
+            <button id="verResumo" type="button">Atualizar Resumo</button>
+            <div id="resumoConteudo"></div>
+            <button id="limparDados" class="limpar" type="button">Limpar Todos os Dados</button>
+        </div>
+        
+        <div class="footer">
+            <span>☕ Coffee Ranch - Sempre um bom café!</span>
+        </div>
+    </div>
+
+    <script>
+        // Chave para armazenamento no localStorage
+        const STORAGE_KEY = 'feedbacks_coffee_ranch';
+
+        // --- Funções auxiliares ---
+        function carregarFeedbacks() {
+            const dados = localStorage.getItem(STORAGE_KEY);
+            return dados ? JSON.parse(dados) : [];
+        }
+
+        function salvarFeedback(feedback) {
+            const feedbacks = carregarFeedbacks();
+            feedbacks.push(feedback);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(feedbacks));
+        }
+
+        function limparTodosFeedbacks() {
+            localStorage.removeItem(STORAGE_KEY);
+        }
+
+        function calcularResumo() {
+            const feedbacks = carregarFeedbacks();
+            if (feedbacks.length === 0) {
+                return {
+                    total: 0,
+                    mediaIndicaria: null,
+                    mediaAtendimento: null,
+                    mediaProduto: null,
+                    mediaEntrega: null,
+                    mediaAmbiente: null,
+                    mediaLocalizacao: null,
+                    ultimos: []
+                };
+            }
+
+            let somaIndicaria = 0;
+            let somaAtendimento = 0;
+            let somaProduto = 0;
+            let somaEntrega = 0;
+            let countEntrega = 0; // só conta se for 1-5
+            let somaAmbiente = 0;
+            let somaLocalizacao = 0;
+
+            feedbacks.forEach(f => {
+                somaIndicaria += f.indicaria;
+                somaAtendimento += f.atendimento;
+                somaProduto += f.produto;
+                if (f.entrega && f.entrega > 0) {
+                    somaEntrega += f.entrega;
+                    countEntrega++;
+                }
+                somaAmbiente += f.ambiente;
+                somaLocalizacao += f.localizacao;
+            });
+
+            return {
+                total: feedbacks.length,
+                mediaIndicaria: (somaIndicaria / feedbacks.length).toFixed(2),
+                mediaAtendimento: (somaAtendimento / feedbacks.length).toFixed(2),
+                mediaProduto: (somaProduto / feedbacks.length).toFixed(2),
+                mediaEntrega: countEntrega > 0 ? (somaEntrega / countEntrega).toFixed(2) : 'N/A',
+                totalEntrega: countEntrega,
+                mediaAmbiente: (somaAmbiente / feedbacks.length).toFixed(2),
+                mediaLocalizacao: (somaLocalizacao / feedbacks.length).toFixed(2),
+                ultimos: feedbacks.slice(-5).reverse()
+            };
+        }
+
+        function exibirResumo() {
+            const resumo = calcularResumo();
+            const conteudo = document.getElementById('resumoConteudo');
+            
+            if (resumo.total === 0) {
+                conteudo.innerHTML = '<p style="text-align:center; color:#777;">Nenhum feedback registrado ainda.</p>';
+                return;
+            }
+
+            let html = `
+                <p><strong>Total de respostas:</strong> ${resumo.total}</p>
+                <p><strong>Média de indicação:</strong> ${resumo.mediaIndicaria} / 5 ⭐</p>
+                <p><strong>Média de atendimento:</strong> ${resumo.mediaAtendimento} / 5 👥</p>
+                <p><strong>Média dos produtos:</strong> ${resumo.mediaProduto} / 5 ☕</p>
+                <p><strong>Média da entrega:</strong> ${resumo.mediaEntrega} / 5 🚚 (${resumo.totalEntrega} avaliações)</p>
+                <p><strong>Média do ambiente:</strong> ${resumo.mediaAmbiente} / 5 🏠</p>
+                <p><strong>Média da localização:</strong> ${resumo.mediaLocalizacao} / 5 📍</p>
+                <hr>
+                <p><strong>Últimos 5 feedbacks:</strong></p>
+            `;
+
+            resumo.ultimos.forEach((fb, index) => {
+                const data = new Date(fb.data).toLocaleString('pt-BR');
+                const entregaDisplay = fb.entrega && fb.entrega > 0 ? fb.entrega : 'N/A';
+                html += `
+                    <div class="feedback-item">
+                        <small>${data} ${fb.mesa ? '- ' + fb.mesa : ''}</small><br>
+                        ⭐ ${fb.indicaria} | 👥 ${fb.atendimento} | ☕ ${fb.produto} | 🚚 ${entregaDisplay} | 🏠 ${fb.ambiente} | 📍 ${fb.localizacao}<br>
+                        <em>"${fb.melhorias || 'Sem sugestões'}"</em>
+                    </div>
+                `;
+            });
+
+            conteudo.innerHTML = html;
+        }
+
+        // --- Função de Segurança (Hashing) ---
+        // Esta função converte um texto (como a senha) em um "hash" criptográfico.
+        // Isso permite comparar a senha digitada com um valor armazenado sem expor a senha original no código.
+        async function digestMessage(message) {
+            const msgUint8 = new TextEncoder().encode(message); // codifica a string para bytes
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8); // faz o hash dos bytes
+            const hashArray = Array.from(new Uint8Array(hashBuffer)); // converte o buffer para um array de bytes
+            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join(''); // converte bytes para string hexadecimal
+            return hashHex;
+        }
+
+        // --- Eventos ---
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Capturar valores
+            const indicaria = document.querySelector('input[name="indicaria"]:checked')?.value;
+            const atendimento = document.querySelector('input[name="atendimento"]:checked')?.value;
+            const produto = document.querySelector('input[name="produto"]:checked')?.value;
+            const entrega = document.querySelector('input[name="entrega"]:checked')?.value;
+            const ambiente = document.querySelector('input[name="ambiente"]:checked')?.value;
+            const localizacao = document.querySelector('input[name="localizacao"]:checked')?.value;
+            const melhorias = document.getElementById('melhorias').value.trim();
+            const mesa = document.getElementById('mesa').value.trim();
+
+            // Validação: todos obrigatórios exceto entrega (que tem padrão 0)
+            if (!indicaria || !atendimento || !produto || !ambiente || !localizacao) {
+                alert('Por favor, selecione todas as notas obrigatórias.');
+                return;
+            }
+
+            // Criar objeto de feedback
+            const feedback = {
+                indicaria: parseInt(indicaria),
+                atendimento: parseInt(atendimento),
+                produto: parseInt(produto),
+                entrega: parseInt(entrega), // 0 se não aplicável
+                ambiente: parseInt(ambiente),
+                localizacao: parseInt(localizacao),
+                melhorias: melhorias,
+                mesa: mesa,
+                data: new Date().toISOString()
+            };
+
+            // Salvar
+            salvarFeedback(feedback);
+
+            // Exibir agradecimento
+            const divAgradecimento = document.getElementById('agradecimento');
+            divAgradecimento.textContent = 'Obrigado por avaliar o Coffee Ranch! Sua opinião é muito importante para nós. ☕';
+            divAgradecimento.classList.remove('hidden');
+
+            // Limpar formulário
+            document.querySelectorAll('input[type="radio"]:checked').forEach(radio => radio.checked = false);
+            // Re-setar o "Não se aplica" da entrega
+            document.querySelector('input[name="entrega"][value="0"]').checked = true;
+            document.getElementById('melhorias').value = '';
+            document.getElementById('mesa').value = '';
+
+            // Esconder mensagem após 5 segundos
+            setTimeout(() => {
+                divAgradecimento.classList.add('hidden');
+            }, 5000);
+
+            // Atualizar resumo
+            exibirResumo();
+        });
+
+        document.getElementById('verResumo').addEventListener('click', exibirResumo);
+
+        document.getElementById('limparDados').addEventListener('click', function() {
+            const senhaAdmin = '238500';
+            const senhaDigitada = prompt('Para apagar todos os dados, por favor, digite a senha de administrador:');
+
+            if (senhaDigitada === null) {
+                // Usuário clicou em "Cancelar" no prompt, não faz nada.
+                return;
+            }
+
+            if (senhaDigitada.trim() === senhaAdmin) {
+                // Adiciona uma confirmação extra por segurança
+                if (confirm('Senha correta! Tem certeza ABSOLUTA que deseja apagar todos os feedbacks? Esta ação não pode ser desfeita.')) {
+                    limparTodosFeedbacks();
+                    exibirResumo();
+                    alert('Todos os feedbacks foram apagados com sucesso.');
+                    document.getElementById('agradecimento').classList.add('hidden');
+                }
+            } else {
+                alert('Senha incorreta. A operação foi cancelada.');
+            }
+        });
+
+        // Mostrar resumo ao carregar a página
+        window.addEventListener('load', exibirResumo);
+    </script>
+</body>
+</html>
